@@ -1,47 +1,35 @@
 export default function Footer() {
     return (
-        <footer>
+        <footer className="site-footer">
             <div className="container">
-                <div className="footer-brand">
-                    <div className="footer-logo">
-                        <span className="logo-badge-square">F</span>
-                        <span>FAWWAZ</span>
+                <div className="footer-inner">
+                    <div className="footer-left">
+                        <span className="footer-brand">Fawwaz.</span>
+                        <span className="footer-meta">
+                            © 2026 · SMK Telkom Sidoarjo (SIJA)
+                        </span>
                     </div>
-                    <div className="footer-tagline">Cloud Engineering · Backend · Infrastructure</div>
-                </div>
 
-                <div>
-                    <div className="footer-copy">© 2026 FAWWAZ — SMK Telkom Sidoarjo (SIJA)</div>
-                    <div className="footer-built">Built with curiosity &amp; precision.</div>
+                    <nav className="footer-links" aria-label="Footer social links">
+                        <a
+                            href="https://github.com/pawasxac"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub
+                        </a>
+                        <a
+                            href="https://linkedin.com/in/pawas"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            LinkedIn
+                        </a>
+                        <a href="mailto:fawwazsetiawan02@gmail.com">
+                            Email
+                        </a>
+                    </nav>
                 </div>
-
-                <nav className="footer-socials" aria-label="Social links in footer">
-                    <a
-                        href="https://github.com/pawasxac"
-                        className="footer-social"
-                        id="footer-github"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub
-                    </a>
-                    <a
-                        href="https://linkedin.com/in/pawas"
-                        className="footer-social"
-                        id="footer-linkedin"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        LinkedIn
-                    </a>
-                    <a
-                        href="mailto:fawwazsetiawan02@gmail.com"
-                        className="footer-social"
-                        id="footer-email"
-                    >
-                        Email
-                    </a>
-                </nav>
             </div>
         </footer>
     )

@@ -5,18 +5,16 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     const overlayRef = useRef(null)
     const boxRef = useRef(null)
 
-    // Focus close button when opened
     useEffect(() => {
         if (isOpen) {
             document.body.style.overflow = 'hidden'
-            setTimeout(() => closeRef.current?.focus(), 120)
+            setTimeout(() => closeRef.current?.focus(), 100)
         } else {
             document.body.style.overflow = ''
         }
         return () => { document.body.style.overflow = '' }
     }, [isOpen])
 
-    // Escape key
     useEffect(() => {
         const handleKey = (e) => {
             if (e.key === 'Escape' && isOpen) onClose()
@@ -25,18 +23,23 @@ export default function ProjectModal({ project, isOpen, onClose }) {
         return () => document.removeEventListener('keydown', handleKey)
     }, [isOpen, onClose])
 
-    // Focus trap
     const handleBoxKeyDown = (e) => {
         if (e.key !== 'Tab' || !boxRef.current) return
         const focusable = boxRef.current.querySelectorAll(
             'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
         )
         const first = focusable[0]
-        const last  = focusable[focusable.length - 1]
+        const last = focusable[focusable.length - 1]
         if (e.shiftKey) {
-            if (document.activeElement === first) { e.preventDefault(); last?.focus() }
+            if (document.activeElement === first) {
+                e.preventDefault()
+                last?.focus()
+            }
         } else {
-            if (document.activeElement === last) { e.preventDefault(); first?.focus() }
+            if (document.activeElement === last) {
+                e.preventDefault()
+                first?.focus()
+            }
         }
     }
 
@@ -53,56 +56,64 @@ export default function ProjectModal({ project, isOpen, onClose }) {
             ref={overlayRef}
             onClick={e => { if (e.target === overlayRef.current) onClose() }}
         >
-            <div className="modal" id="modal-box" ref={boxRef} onKeyDown={handleBoxKeyDown}>
+            <div
+                className="modal-sheet"
+                id="modal-box"
+                ref={boxRef}
+                onKeyDown={handleBoxKeyDown}
+            >
                 <button
                     className="modal-close"
                     id="modal-close-btn"
-                    aria-label="Tutup detail project"
+                    aria-label="Close project detail"
                     ref={closeRef}
                     onClick={onClose}
                 >
                     ✕
                 </button>
 
-                <div className="modal-num" id="modal-num-el">DOKUMENTASI #{project.num}</div>
+                <div className="modal-kicker">Documentation #{project.num}</div>
                 <h2 className="modal-title" id="modal-title-el">{project.title}</h2>
-                <p className="modal-desc" id="modal-desc-el">{project.description}</p>
+                <p className="modal-desc">{project.description}</p>
 
                 {project.features && (
-                    <div className="modal-section-block">
-                        <div className="modal-field-label">Poin Implementasi &amp; Lingkup Kerja</div>
-                        <ul className="modal-features-list">
+                    <div>
+                        <div className="modal-sublabel">Implementation &amp; Scope</div>
+                        <ul className="modal-features">
                             {project.features.map((f, i) => (
                                 <li key={i}>
-                                    <span className="feat-bullet">✔</span> {f}
+                                    <span className="modal-feat-check" aria-hidden="true">→</span>
+                                    <span>{f}</span>
                                 </li>
                             ))}
                         </ul>
                     </div>
                 )}
 
-                <div className="modal-field-label">Teknologi &amp; Tools</div>
-                <div className="modal-tags-row" id="modal-tags-el">
+                <div className="modal-sublabel">Technologies</div>
+                <div className="pill-list">
                     {project.technologies.map(t => (
-                        <span className="tag" key={t}>{t}</span>
+                        <span className="pill" key={t}>{t}</span>
                     ))}
                 </div>
 
-                <div className="modal-actions-bar">
-                    <a
-                        href={project.docUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-primary"
-                    >
-                        Buka Tautan Dokumentasi ↗
-                    </a>
+                <div className="modal-actions">
+                    {project.hasDoc && (
+                        <a
+                            href={project.docUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-primary"
+                        >
+                            Open Notion Docs ↗
+                        </a>
+                    )}
                     <button
                         type="button"
                         className="btn btn-secondary"
                         onClick={onClose}
                     >
-                        Tutup
+                        Close
                     </button>
                 </div>
             </div>

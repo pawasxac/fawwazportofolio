@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
 import { projects } from './data/projects'
 
+import IntroCurtain from './components/IntroCurtain'
 import Navbar       from './components/Navbar'
 import Hero         from './components/Hero'
 import About        from './components/About'
@@ -12,7 +13,12 @@ import Footer       from './components/Footer'
 import ProjectModal from './components/ProjectModal'
 
 export default function App() {
+    const [introReady, setIntroReady] = useState(false)
     const [modalIndex, setModalIndex] = useState(null)
+
+    const handleIntroReady = useCallback(() => {
+        setIntroReady(true)
+    }, [])
 
     const openModal = useCallback((index) => {
         setModalIndex(index)
@@ -26,33 +32,23 @@ export default function App() {
 
     return (
         <>
+            <IntroCurtain onReady={handleIntroReady} />
+
             <header>
                 <Navbar />
             </header>
 
             <main>
-                {/* 01. Perkenalan / Hero */}
-                <Hero />
-
-                {/* 02. Diri saya siapa / About */}
+                <Hero ready={introReady} />
                 <About />
-
-                {/* 03. Bidang fokus yang ditekuni / Focus */}
                 <Focus />
-
-                {/* 04. Tools & Teknologi / Skills */}
                 <Skills />
-
-                {/* 05. Project & Dokumentasi yang sudah dikerjakan / Projects */}
                 <Projects onOpenModal={openModal} />
-
-                {/* 06. Kontak / Contact */}
                 <Contact />
             </main>
 
             <Footer />
 
-            {/* Modal Detail Ringkasan */}
             <ProjectModal
                 project={activeProject}
                 isOpen={modalIndex !== null}

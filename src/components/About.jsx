@@ -1,61 +1,60 @@
 import { useRef } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
+const facts = [
+    { label: 'Name',     value: 'Fawwaz (Pawas)' },
+    { label: 'Program',  value: 'SMK Telkom Sidoarjo · SIJA' },
+    { label: 'Focus',    value: 'Cloud & Backend Engineering' },
+    { label: 'Location', value: 'Sidoarjo, Indonesia' },
+    { label: 'GitHub',   value: 'github.com/pawasxac' },
+]
+
 export default function About() {
     const sectionRef = useRef(null)
     useScrollReveal(sectionRef)
 
-    const infoItems = [
-        { label: 'Name',               value: 'Fawwaz' },
-        { label: 'School & Major',     value: 'SMK Telkom Sidoarjo (SIJA)' },
-        { label: 'Core Focus',         value: 'Cloud Engineering & Backend Development' },
-        { label: 'Key Interests',      value: 'Server Infrastructure & Scalable Web Apps' },
-        { label: 'Location',           value: 'Sidoarjo, Indonesia' },
-    ]
-
     return (
-        <section id="about" aria-labelledby="about-heading" ref={sectionRef}>
+        <section
+            id="about"
+            className="section-pad section-pad-soft"
+            aria-labelledby="about-heading"
+            ref={sectionRef}
+        >
             <div className="container">
-                <div className="two-col">
-                    {/* Left — Copy / Story */}
+                <div className="section-header-row">
+                    <span className="section-kicker reveal">01 — About</span>
                     <div>
-                        <div className="section-header">
-                            <span className="t-section-num reveal">01</span>
-                            <h2 className="section-title reveal reveal-d1" id="about-heading">
-                                A little about me.
-                            </h2>
-                        </div>
+                        <h2 className="section-heading reveal reveal-d1" id="about-heading">
+                            Building from local code to <em>production servers.</em>
+                        </h2>
+                    </div>
+                </div>
 
-                        <div className="about-description">
-                            <p className="reveal reveal-d1">
-                                I'm a student at <strong>SMK Telkom Sidoarjo</strong>, majoring in <strong>Sistem Informatika, Jaringan, dan Aplikasi (SIJA)</strong>.
-                            </p>
-                            <p className="reveal reveal-d2">
-                                Currently exploring the world of software engineering, I have a strong focus on <strong>cloud engineering</strong> and <strong>backend development</strong>.
-                            </p>
-                            <p className="reveal reveal-d3">
-                                I enjoy building reliable server infrastructures, developing scalable web applications, and turning complex problems into clean, efficient code.
-                            </p>
-                        </div>
-
-                        <div className="about-decor reveal reveal-d4" aria-hidden="true">
-                            <div className="about-decor-line">// student &amp; developer profile</div>
-                            <div className="about-decor-line">SMK Telkom Sidoarjo · SIJA → Cloud &amp; Backend Engineering</div>
-                            <div className="about-decor-line">focus: cloud infrastructure · containerization · scalable systems</div>
-                        </div>
+                <div className="about-layout">
+                    <div className="about-prose reveal reveal-d1">
+                        <p>
+                            I&rsquo;m a SIJA student at SMK Telkom Sidoarjo who cares as much about
+                            how an application runs in production as how the code is written.
+                        </p>
+                        <p>
+                            Beyond web development, I spend most of my time inside Linux terminals—setting
+                            up Docker containers, configuring Nginx reverse proxies, wiring databases and
+                            Redis caches, and automating deployments with GitHub Actions.
+                        </p>
+                        <p>
+                            Every project I work on is documented cleanly from architecture to deployment
+                            so the setup stays reproducible and easy to maintain.
+                        </p>
                     </div>
 
-                    {/* Right — Info Grid */}
-                    <div>
-                        <div className="info-grid">
-                            {infoItems.map((item, i) => (
-                                <div className={`info-item reveal${i > 0 ? ` reveal-d${Math.min(i, 4)}` : ''}`} key={item.label}>
-                                    <div className="info-label">{item.label}</div>
-                                    <div className="info-value">{item.value}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
+                    <dl className="about-facts reveal reveal-d2">
+                        {facts.map(item => (
+                            <div className="about-fact-row" key={item.label}>
+                                <dt className="about-fact-label">{item.label}</dt>
+                                <dd className="about-fact-value">{item.value}</dd>
+                            </div>
+                        ))}
+                    </dl>
                 </div>
             </div>
         </section>

@@ -5,33 +5,33 @@ const focusAreas = [
     {
         num: '01',
         title: 'DevOps & CI/CD Pipelines',
-        desc: 'Membangun otomasi build, testing, packaging container, dan deployment otomatis menggunakan GitHub Actions untuk mempercepat rilis software dan meminimalisir human error.',
-        tags: ['GitHub Actions', 'CI/CD Automation', 'Docker Hub', 'Deployment Script']
+        desc: 'Otomasi build, testing, packaging container, dan deployment menggunakan GitHub Actions agar rilis lebih cepat dan konsisten.',
+        tags: ['GitHub Actions', 'Docker Hub', 'CI/CD', 'Deployment Scripts'],
     },
     {
         num: '02',
-        title: 'Containerization & Portability',
-        desc: 'Membungkus aplikasi beserta seluruh dependensinya ke dalam Docker Container dan Docker Compose agar environment development, staging, dan production berjalan 100% konsisten.',
-        tags: ['Docker', 'Docker Compose', 'Multi-stage Build', 'Volume & Network']
+        title: 'Containerization',
+        desc: 'Membungkus aplikasi dan dependensi ke dalam Docker & Docker Compose supaya environment development hingga production berjalan identik.',
+        tags: ['Docker', 'Docker Compose', 'Multi-stage Build', 'Volumes & Networks'],
     },
     {
         num: '03',
-        title: 'Cloud & Linux Server Infrastructure',
-        desc: 'Setup dan konfigurasi server Linux (Ubuntu), web server reverse proxy (Nginx), SSH hardening, port tunneling (Cloudflare), serta manajemen Virtual Machine.',
-        tags: ['Linux / Ubuntu', 'Nginx Reverse Proxy', 'Cloudflare Tunnel', 'Proxmox VE']
+        title: 'Linux & Server Infrastructure',
+        desc: 'Setup server Ubuntu, konfigurasi Nginx reverse proxy, SSH hardening, Cloudflare Tunnel, serta manajemen virtual machine.',
+        tags: ['Ubuntu Server', 'Nginx', 'Cloudflare Tunnel', 'Proxmox VE'],
     },
     {
         num: '04',
         title: 'Web & Backend Development',
-        desc: 'Mengembangkan aplikasi web backend yang handal (Node.js, PHP/Laravel) dengan integrasi database relasional maupun in-memory caching seperti Redis.',
-        tags: ['Node.js', 'Laravel', 'MySQL / SQLite', 'Redis Caching']
+        desc: 'Membangun layanan backend menggunakan Node.js dan Laravel yang terintegrasi dengan database relasional serta caching Redis.',
+        tags: ['Node.js', 'Laravel', 'MySQL / SQLite', 'Redis'],
     },
     {
         num: '05',
-        title: 'Version Control & Team Workflow',
-        desc: 'Penerapan standard git flow, pengelolaan conflict, commit conventions, dan kolaborasi repositori berbasis GitHub yang rapi dan terorganisir.',
-        tags: ['Git CLI', 'Branching Strategy', 'Merge Conflict Resolution', 'Conventional Commits']
-    }
+        title: 'Version Control & Workflow',
+        desc: 'Penerapan Git flow, resolusi merge conflict, commit convention, serta dokumentasi teknis kolaborasi repositori.',
+        tags: ['Git CLI', 'GitHub', 'Branching Strategy', 'Technical Docs'],
+    },
 ]
 
 export default function Focus() {
@@ -39,38 +39,41 @@ export default function Focus() {
     useScrollReveal(sectionRef)
 
     return (
-        <section id="focus" aria-labelledby="focus-heading" ref={sectionRef}>
-            <div className="grid-bg-light" aria-hidden="true"></div>
+        <section
+            id="focus"
+            className="section-pad"
+            aria-labelledby="focus-heading"
+            ref={sectionRef}
+        >
             <div className="container">
-                <div className="section-header">
-                    <span className="t-section-num reveal" style={{ color: 'rgba(31,21,12,0.45)' }}>02</span>
-                    <h2
-                        className="section-title reveal reveal-d1"
-                        id="focus-heading"
-                        style={{ color: 'var(--dark-coffee)' }}
-                    >
-                        Bidang fokus yang saya tekuni.
-                    </h2>
-                    <p className="section-subtitle reveal reveal-d2" style={{ color: 'rgba(31,21,12,0.65)' }}>
-                        Fokus keahlian saya diarahkan pada interoperabilitas antara kode aplikasi, containerization, dan otomasi deployment cloud.
-                    </p>
+                <div className="section-header-row">
+                    <span className="section-kicker reveal">02 — Focus</span>
+                    <div>
+                        <h2 className="section-heading reveal reveal-d1" id="focus-heading">
+                            Areas I work in <em>every day.</em>
+                        </h2>
+                        <p className="section-lead reveal reveal-d2">
+                            Menghubungkan kode aplikasi dengan containerization, infrastruktur server,
+                            dan alur deployment otomatis.
+                        </p>
+                    </div>
                 </div>
 
-                <div className="focus-cards-grid">
+                <div className="focus-list">
                     {focusAreas.map((area, idx) => (
                         <div
-                            className={`focus-card reveal${idx > 0 ? ` reveal-d${Math.min(idx, 3)}` : ''}`}
+                            className={`focus-row reveal${idx > 0 ? ` reveal-d${Math.min(idx, 3)}` : ''}`}
                             key={area.num}
                         >
-                            <div className="focus-card-header">
-                                <span className="focus-card-num">{area.num}</span>
-                                <h3 className="focus-card-title">{area.title}</h3>
-                            </div>
-                            <p className="focus-card-desc">{area.desc}</p>
-                            <div className="focus-card-tags">
-                                {area.tags.map(t => (
-                                    <span className="tag tag-light" key={t}>{t}</span>
-                                ))}
+                            <span className="focus-num">{area.num}</span>
+                            <h3 className="focus-title">{area.title}</h3>
+                            <div>
+                                <p className="focus-desc">{area.desc}</p>
+                                <div className="pill-list">
+                                    {area.tags.map(tag => (
+                                        <span className="pill" key={tag}>{tag}</span>
+                                    ))}
+                                </div>
                             </div>
                         </div>
                     ))}

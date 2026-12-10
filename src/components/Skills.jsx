@@ -1,31 +1,26 @@
 import { useRef } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
-const skillCategories = [
+const stackGroups = [
     {
         category: 'Cloud & DevOps',
-        delay: '',
-        tags: ['Docker', 'Docker Compose', 'GitHub Actions', 'Docker Hub', 'Cloudflare Tunnel', 'CI/CD Pipelines'],
+        items: ['Docker', 'Docker Compose', 'GitHub Actions', 'Docker Hub', 'Cloudflare Tunnel', 'CI/CD'],
     },
     {
-        category: 'Infrastruktur & Server',
-        delay: 'reveal-d1',
-        tags: ['Linux (Ubuntu)', 'Nginx Reverse Proxy', 'SSH Management', 'Proxmox VE', 'Virtualization', 'Networking'],
+        category: 'Infrastructure & Server',
+        items: ['Linux (Ubuntu)', 'Nginx Reverse Proxy', 'SSH Management', 'Proxmox VE', 'Networking'],
     },
     {
-        category: 'Development & Backend',
-        delay: 'reveal-d2',
-        tags: ['Node.js', 'PHP', 'Laravel', 'JavaScript', 'HTML5 & CSS3', 'REST API'],
+        category: 'Backend & Web',
+        items: ['Node.js', 'PHP', 'Laravel', 'JavaScript', 'HTML5 & CSS3', 'REST API'],
     },
     {
-        category: 'Database & Caching',
-        delay: 'reveal-d1',
-        tags: ['MySQL', 'Redis Caching', 'SQLite', 'Database Migrations'],
+        category: 'Database & Cache',
+        items: ['MySQL', 'Redis', 'SQLite', 'Database Migrations'],
     },
     {
         category: 'Tools & Workflow',
-        delay: 'reveal-d3',
-        tags: ['Git CLI', 'GitHub', 'VS Code', 'Termius', 'YAML Configuration', 'Bash Scripting'],
+        items: ['Git CLI', 'GitHub', 'VS Code', 'Termius', 'YAML', 'Bash Scripting'],
     },
 ]
 
@@ -34,26 +29,36 @@ export default function Skills() {
     useScrollReveal(sectionRef)
 
     return (
-        <section id="skills" aria-labelledby="skills-heading" ref={sectionRef}>
-            <div className="grid-bg" aria-hidden="true"></div>
+        <section
+            id="skills"
+            className="section-pad section-pad-soft"
+            aria-labelledby="skills-heading"
+            ref={sectionRef}
+        >
             <div className="container">
-                <div className="section-header">
-                    <span className="t-section-num reveal">03</span>
-                    <h2 className="section-title reveal reveal-d1" id="skills-heading">
-                        Tools &amp; Teknologi.
-                    </h2>
-                    <p className="section-subtitle reveal reveal-d2">
-                        Perangkat dan teknologi yang saya gunakan sehari-hari untuk mendesain, membangun, mengkontainerisasi, dan mendeploy aplikasi.
-                    </p>
+                <div className="section-header-row">
+                    <span className="section-kicker reveal">03 — Stack</span>
+                    <div>
+                        <h2 className="section-heading reveal reveal-d1" id="skills-heading">
+                            Tools &amp; <em>technologies.</em>
+                        </h2>
+                        <p className="section-lead reveal reveal-d2">
+                            Teknologi yang sehari-hari saya pakai untuk membangun, mengemas, dan
+                            menjalankan layanan di server.
+                        </p>
+                    </div>
                 </div>
 
-                <div className="skills-grid">
-                    {skillCategories.map(group => (
-                        <div className={`skill-group reveal ${group.delay}`.trim()} key={group.category}>
-                            <div className="skill-group-label">{group.category}</div>
-                            <div className="skills-tags">
-                                {group.tags.map(tag => (
-                                    <span className="tag" tabIndex={0} key={tag}>{tag}</span>
+                <div className="stack-directory">
+                    {stackGroups.map((group, idx) => (
+                        <div
+                            className={`stack-row reveal${idx > 0 ? ` reveal-d${Math.min(idx, 3)}` : ''}`}
+                            key={group.category}
+                        >
+                            <div className="stack-category">{group.category}</div>
+                            <div className="stack-items">
+                                {group.items.map(item => (
+                                    <span className="stack-chip" key={item}>{item}</span>
                                 ))}
                             </div>
                         </div>

@@ -3,28 +3,25 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 
 const contactLinks = [
     {
+        href: 'mailto:fawwazsetiawan02@gmail.com',
+        id: 'contact-email',
+        label: 'Email',
+        value: 'fawwazsetiawan02@gmail.com',
+        external: false,
+    },
+    {
         href: 'https://github.com/pawasxac',
         id: 'contact-github',
-        label: 'GitHub Profile',
+        label: 'GitHub',
         value: 'github.com/pawasxac',
-        aria: 'GitHub Profile — pawasxac',
         external: true,
     },
     {
         href: 'https://linkedin.com/in/pawas',
         id: 'contact-linkedin',
-        label: 'LinkedIn Profile',
+        label: 'LinkedIn',
         value: 'linkedin.com/in/pawas',
-        aria: 'LinkedIn Profile — Pawas',
         external: true,
-    },
-    {
-        href: 'mailto:fawwazsetiawan02@gmail.com',
-        id: 'contact-email',
-        label: 'Email Langsung',
-        value: 'fawwazsetiawan02@gmail.com',
-        aria: 'Email Address — fawwazsetiawan02@gmail.com',
-        external: false,
     },
 ]
 
@@ -33,53 +30,43 @@ export default function Contact() {
     useScrollReveal(sectionRef)
 
     return (
-        <section id="contact" aria-labelledby="contact-heading" ref={sectionRef}>
-            <div className="grid-bg" aria-hidden="true"></div>
+        <section
+            id="contact"
+            className="section-pad section-pad-soft"
+            aria-labelledby="contact-heading"
+            ref={sectionRef}
+        >
             <div className="container">
-                <div className="two-col" style={{ alignItems: 'center' }}>
-                    {/* Left — Content */}
+                <div className="contact-layout">
                     <div>
-                        <div className="section-header" style={{ marginBottom: '24px' }}>
-                            <span className="t-section-num reveal">05</span>
-                            <h2 className="contact-heading reveal reveal-d1" id="contact-heading">
-                                Have a project<br />in mind?<br />Let's build something.
-                            </h2>
-                        </div>
-                        <p className="contact-subheading reveal reveal-d2">
-                            Saya terbuka untuk diskusi teknis, kolaborasi proyek seputar Cloud &amp; DevOps, maupun peluang magang / pekerjaan.
+                        <span className="section-kicker reveal" style={{ display: 'block', marginBottom: '16px' }}>
+                            05 — Contact
+                        </span>
+                        <h2 className="contact-heading reveal reveal-d1" id="contact-heading">
+                            Let&rsquo;s build something <em>solid.</em>
+                        </h2>
+                        <p className="contact-sub reveal reveal-d2">
+                            Terbuka untuk diskusi teknis seputar Cloud &amp; DevOps, kolaborasi project,
+                            maupun peluang magang dan pekerjaan.
                         </p>
-
-                        <div className="contact-links reveal reveal-d3">
-                            {contactLinks.map(link => (
-                                <a
-                                    key={link.id}
-                                    href={link.href}
-                                    className="contact-link"
-                                    id={link.id}
-                                    aria-label={link.aria}
-                                    {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                                >
-                                    <div>
-                                        <div className="contact-link-label">{link.label}</div>
-                                        <div className="contact-link-val">{link.value}</div>
-                                    </div>
-                                    <span className="contact-arrow" aria-hidden="true">↗</span>
-                                </a>
-                            ))}
-                        </div>
                     </div>
 
-                    {/* Right — Decorative flow */}
-                    <div className="contact-visual reveal reveal-d2" aria-hidden="true">
-                        <div className="contact-flow">
-                            {['PLAN & CODE', 'DOCKERIZE', 'CI/CD PIPELINE', 'SERVER DEPLOY'].map((node) => (
-                                <div key={node} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                                    <div className="cf-node">{node}</div>
-                                    <div className="cf-connector"></div>
+                    <div className="contact-list reveal reveal-d2">
+                        {contactLinks.map(link => (
+                            <a
+                                key={link.id}
+                                href={link.href}
+                                id={link.id}
+                                className="contact-row"
+                                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                            >
+                                <div>
+                                    <div className="contact-row-label">{link.label}</div>
+                                    <div className="contact-row-val">{link.value}</div>
                                 </div>
-                            ))}
-                            <div className="cf-node accent">PRODUCTION READY</div>
-                        </div>
+                                <span className="contact-row-arrow" aria-hidden="true">↗</span>
+                            </a>
+                        ))}
                     </div>
                 </div>
             </div>
