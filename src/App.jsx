@@ -1,34 +1,31 @@
 import { useState, useCallback } from 'react'
-import { projects } from './data/projects'
 
 import IntroCurtain from './components/IntroCurtain'
 import Navbar       from './components/Navbar'
 import Hero         from './components/Hero'
-import About        from './components/About'
-import Focus        from './components/Focus'
-import Skills       from './components/Skills'
+import Principals   from './components/Principals'
 import Projects     from './components/Projects'
+import Experience   from './components/Experience'
+import About        from './components/About'
 import Contact      from './components/Contact'
 import Footer       from './components/Footer'
 import ProjectModal from './components/ProjectModal'
 
 export default function App() {
     const [introReady, setIntroReady] = useState(false)
-    const [modalIndex, setModalIndex] = useState(null)
+    const [activeProject, setActiveProject] = useState(null)
 
     const handleIntroReady = useCallback(() => {
         setIntroReady(true)
     }, [])
 
-    const openModal = useCallback((index) => {
-        setModalIndex(index)
+    const openModal = useCallback((project) => {
+        setActiveProject(project)
     }, [])
 
     const closeModal = useCallback(() => {
-        setModalIndex(null)
+        setActiveProject(null)
     }, [])
-
-    const activeProject = modalIndex !== null ? projects[modalIndex] : null
 
     return (
         <>
@@ -40,10 +37,10 @@ export default function App() {
 
             <main>
                 <Hero ready={introReady} />
-                <About />
-                <Focus />
-                <Skills />
+                <Principals />
                 <Projects onOpenModal={openModal} />
+                <Experience />
+                <About />
                 <Contact />
             </main>
 
@@ -51,7 +48,7 @@ export default function App() {
 
             <ProjectModal
                 project={activeProject}
-                isOpen={modalIndex !== null}
+                isOpen={activeProject !== null}
                 onClose={closeModal}
             />
         </>

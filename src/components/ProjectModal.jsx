@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import ProjectVisual from './ProjectVisual'
 
 export default function ProjectModal({ project, isOpen, onClose }) {
     const closeRef = useRef(null)
@@ -45,6 +46,14 @@ export default function ProjectModal({ project, isOpen, onClose }) {
 
     if (!project) return null
 
+    const kickerMap = {
+        web: `Web Project #${project.num}`,
+        notion: `Notion Documentation #${project.num}`,
+        certificate: `Certificate #${project.num}`,
+    }
+
+    const kicker = kickerMap[project.kind] || `Documentation #${project.num}`
+
     return (
         <div
             className={`modal-overlay${isOpen ? ' open' : ''}`}
@@ -72,13 +81,77 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                     ✕
                 </button>
 
-                <div className="modal-kicker">Documentation #{project.num}</div>
+                <div className="modal-kicker-row">
+                    <span className="modal-kicker">{kicker}</span>
+                    {project.status && (
+                        <span
+                            className={`project-status-badge${project.status.includes('In Development') ? ' ongoing' : ''
+                                }`}
+                        >
+                            {project.status}
+                        </span>
+                    )}
+                </div>
+
                 <h2 className="modal-title" id="modal-title-el">{project.title}</h2>
+
+                {project.tagline && (
+                    <p className="modal-tagline">{project.tagline}</p>
+                )}
+
+                {project.contextNote && (
+                    <div className="modal-context-note">{project.contextNote}</div>
+                )}
+
+                {project.issuer && (
+                    <div className="modal-context-note">
+                        {project.issuer} · {project.year} · ID: {project.credentialId}
+                    </div>
+                )}
+
+                {project.image ? (
+                    <div className="modal-preview-frame">
+                        <img
+                            src={project.image}
+                            alt={project.imageAlt || project.title}
+                        />
+                    </div>
+                ) : (
+                    project.visualType && (
+                        <div
+                            className="modal-preview-frame"
+                            style={{ backgroundColor: project.tint || '#F8FAFC' }}
+                        >
+                            <ProjectVisual type={project.visualType} />
+                        </div>
+                    )
+                )}
+
                 <p className="modal-desc">{project.description}</p>
+
+                {project.modules && (
+                    <div style={{ marginBottom: '24px' }}>
+                        <div className="modal-sublabel">Core Platform Modules ({project.modules.length})</div>
+                        <div className="modal-modules-grid">
+                            {project.modules.map((mod, idx) => (
+                                <div className="modal-module-item" key={mod}>
+                                    <span>{String(idx + 1).padStart(2, '0')}</span>
+                                    <span>{mod}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 {project.features && (
                     <div>
-                        <div className="modal-sublabel">Implementation &amp; Scope</div>
+                        <div className="modal-sublabel">
+                            {project.kind === 'web'
+                                ? 'Peran & Kontribusi Utama'
+                                : project.kind === 'certificate'
+                                    ? 'Ringkasan Kompetensi'
+                                    : 'Implementation & Scope'}
+                        </div>
                         <ul className="modal-features">
                             {project.features.map((f, i) => (
                                 <li key={i}>
@@ -90,7 +163,13 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                     </div>
                 )}
 
-                <div className="modal-sublabel">Technologies</div>
+                {project.visualSuggestion && (
+                    <div className="modal-visual-note">
+                        <strong>Visual Alternatif:</strong> {project.visualSuggestion}
+                    </div>
+                )}
+
+                <div className="modal-sublabel">Tech Stack &amp; Tools</div>
                 <div className="pill-list">
                     {project.technologies.map(t => (
                         <span className="pill" key={t}>{t}</span>
@@ -98,7 +177,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 </div>
 
                 <div className="modal-actions">
-                    {project.hasDoc && (
+                    {project.hasDoc && project.docUrl && (
                         <a
                             href={project.docUrl}
                             target="_blank"
@@ -106,6 +185,36 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                             className="btn btn-primary"
                         >
                             Open Notion Docs ↗
+                        </a>
+                    )}
+                    {project.repoUrl && (
+                        <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-primary"
+                        >
+                            Open GitHub Repo ↗
+                        </a>
+                    )}
+                    {project.liveUrl && (
+                        <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-secondary"
+                        >
+                            Open Live Site ↗
+                        </a>
+                    )}
+                    {project.credentialUrl && (
+                        <a
+                            href={project.credentialUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-primary"
+                        >
+                            Verify Credential ↗
                         </a>
                     )}
                     <button

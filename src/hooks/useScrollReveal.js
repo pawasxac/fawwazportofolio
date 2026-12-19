@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 
 const prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -6,9 +6,9 @@ const prefersReducedMotion =
 
 /**
  * Attach a scroll-reveal IntersectionObserver to all `.reveal` elements
- * inside the given container ref. Call this hook in each section component.
+ * inside the given container ref. Optional `key` re-scans when dynamic views change.
  */
-export function useScrollReveal(containerRef) {
+export function useScrollReveal(containerRef, key) {
     useEffect(() => {
         const container = containerRef?.current ?? document;
         const elements = container.querySelectorAll('.reveal');
@@ -27,11 +27,11 @@ export function useScrollReveal(containerRef) {
                     }
                 });
             },
-            { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+            { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
         );
 
         elements.forEach(el => observer.observe(el));
 
         return () => observer.disconnect();
-    }, [containerRef]);
+    }, [containerRef, key]);
 }

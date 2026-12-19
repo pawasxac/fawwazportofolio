@@ -14,11 +14,11 @@ export default function IntroCurtain({ onReady }) {
         const exitTimer = setTimeout(() => {
             setPhase('exit')
             onReady?.()
-        }, 950)
+        }, 900)
 
         const doneTimer = setTimeout(() => {
             setPhase('done')
-        }, 1800)
+        }, 1700)
 
         return () => {
             clearTimeout(exitTimer)
@@ -31,7 +31,7 @@ export default function IntroCurtain({ onReady }) {
     const handleSkip = () => {
         setPhase('exit')
         onReady?.()
-        setTimeout(() => setPhase('done'), 850)
+        setTimeout(() => setPhase('done'), 800)
     }
 
     return (
@@ -41,14 +41,13 @@ export default function IntroCurtain({ onReady }) {
             aria-hidden="true"
         >
             <div className="intro-wordmark">
-                <span className="intro-wordmark-text">Fawwaz</span>
+                <span className="intro-wordmark-text">FawwazPortfolio</span>
                 <span className="intro-wordmark-dot"></span>
             </div>
             <div className="intro-line-track">
                 <div className="intro-line-fill"></div>
             </div>
-            <span className="intro-sub">Cloud &amp; Backend · Portfolio</span>
+            <span className="intro-sub">Cloud &amp; DevOps Engineering</span>
         </div>
     )
 }
-

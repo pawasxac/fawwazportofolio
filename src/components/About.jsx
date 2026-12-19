@@ -1,12 +1,19 @@
 import { useRef } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 
-const facts = [
-    { label: 'Name',     value: 'Fawwaz (Pawas)' },
-    { label: 'Program',  value: 'SMK Telkom Sidoarjo · SIJA' },
-    { label: 'Focus',    value: 'Cloud & Backend Engineering' },
-    { label: 'Location', value: 'Sidoarjo, Indonesia' },
-    { label: 'GitHub',   value: 'github.com/pawasxac' },
+const stackItems = [
+    'Docker & Compose',
+    'GitHub Actions',
+    'Linux (Ubuntu)',
+    'Nginx',
+    'Node.js / Express',
+    'PostgreSQL',
+    'Redis',
+    'Laravel',
+    'React / Next.js',
+    'AWS S3',
+    'Cloudflare Tunnel',
+    'Git CLI',
 ]
 
 export default function About() {
@@ -16,45 +23,35 @@ export default function About() {
     return (
         <section
             id="about"
-            className="section-pad section-pad-soft"
+            className="section-pad"
             aria-labelledby="about-heading"
             ref={sectionRef}
         >
             <div className="container">
-                <div className="section-header-row">
-                    <span className="section-kicker reveal">01 — About</span>
-                    <div>
-                        <h2 className="section-heading reveal reveal-d1" id="about-heading">
-                            Building from local code to <em>production servers.</em>
-                        </h2>
-                    </div>
-                </div>
+                <div className="about-card reveal">
+                    <div className="about-grid">
+                        <div>
+                            <h2 className="about-title" id="about-heading">
+                                About Me
+                            </h2>
+                            <p className="about-text">
+                                I&rsquo;m Fawwaz, a Cloud Computing &amp; SIJA student at{' '}
+                                <strong>SMK Telkom Sidoarjo</strong>. Beyond writing application
+                                code, I focus on Linux server provisioning, Docker containerization,
+                                CI/CD pipelines, and cloud deployment workflows that take apps from
+                                local development to reliable production.
+                            </p>
+                        </div>
 
-                <div className="about-layout">
-                    <div className="about-prose reveal reveal-d1">
-                        <p>
-                            I&rsquo;m a SIJA student at SMK Telkom Sidoarjo who cares as much about
-                            how an application runs in production as how the code is written.
-                        </p>
-                        <p>
-                            Beyond web development, I spend most of my time inside Linux terminals—setting
-                            up Docker containers, configuring Nginx reverse proxies, wiring databases and
-                            Redis caches, and automating deployments with GitHub Actions.
-                        </p>
-                        <p>
-                            Every project I work on is documented cleanly from architecture to deployment
-                            so the setup stays reproducible and easy to maintain.
-                        </p>
-                    </div>
-
-                    <dl className="about-facts reveal reveal-d2">
-                        {facts.map(item => (
-                            <div className="about-fact-row" key={item.label}>
-                                <dt className="about-fact-label">{item.label}</dt>
-                                <dd className="about-fact-value">{item.value}</dd>
+                        <div>
+                            <div className="about-stack-label">Core Cloud &amp; DevOps Stack</div>
+                            <div className="about-stack-pills">
+                                {stackItems.map(item => (
+                                    <span className="tech-chip" key={item}>{item}</span>
+                                ))}
                             </div>
-                        ))}
-                    </dl>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

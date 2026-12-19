@@ -3,12 +3,9 @@ export default function Footer() {
         <footer className="site-footer">
             <div className="container">
                 <div className="footer-inner">
-                    <div className="footer-left">
-                        <span className="footer-brand">Fawwaz.</span>
-                        <span className="footer-meta">
-                            © 2026 · SMK Telkom Sidoarjo (SIJA)
-                        </span>
-                    </div>
+                    <span className="footer-copy">
+                        © 2026 Fawwaz Aryo Setiawan · SMK Telkom Sidoarjo
+                    </span>
 
                     <nav className="footer-links" aria-label="Footer social links">
                         <a
@@ -19,7 +16,7 @@ export default function Footer() {
                             GitHub
                         </a>
                         <a
-                            href="https://linkedin.com/in/pawas"
+                            href="https://www.linkedin.com/in/fawwaz-aryo-setiawan-a77813401/"
                             target="_blank"
                             rel="noopener noreferrer"
                         >

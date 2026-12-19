@@ -1,32 +1,30 @@
 import { useEffect, useState } from 'react'
+import cvFile from '../img/CV Fawwaz XIISIJA1.png'
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false)
     const [menuOpen, setMenuOpen] = useState(false)
+    const [activeSection, setActiveSection] = useState('hero')
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 36)
+        const handleScroll = () => setScrolled(window.scrollY > 20)
         window.addEventListener('scroll', handleScroll, { passive: true })
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
     useEffect(() => {
         const sections = document.querySelectorAll('section[id]')
-        const navLinks = document.querySelectorAll('.nav-links a')
-        if (!sections.length || !navLinks.length) return
+        if (!sections.length) return
 
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        const id = entry.target.id
-                        navLinks.forEach(link => {
-                            link.classList.toggle('active', link.getAttribute('href') === `#${id}`)
-                        })
+                        setActiveSection(entry.target.id)
                     }
                 })
             },
-            { threshold: 0.25, rootMargin: '-60px 0px -60px 0px' }
+            { threshold: 0.25, rootMargin: '-80px 0px -45% 0px' }
         )
         sections.forEach(s => observer.observe(s))
         return () => observer.disconnect()
@@ -60,44 +58,63 @@ export default function Navbar() {
     }
 
     const navItems = [
-        { href: '#about',    label: 'About' },
-        { href: '#focus',    label: 'Focus' },
-        { href: '#skills',   label: 'Stack' },
-        { href: '#projects', label: 'Projects' },
+        { id: 'hero',       href: '#hero',       label: 'Home' },
+        { id: 'principles', href: '#principles', label: 'Focus' },
+        { id: 'projects',   href: '#projects',   label: 'Projects' },
+        { id: 'experience', href: '#experience', label: 'Experience' },
+        { id: 'about',      href: '#about',      label: 'About' },
     ]
 
     return (
         <>
             <nav
-                className={`navbar${scrolled ? ' scrolled' : ''}`}
+                className={`topbar${scrolled ? ' scrolled' : ''}`}
                 id="navbar"
                 role="navigation"
                 aria-label="Main navigation"
             >
-                <div className="container">
+                <div className="container topbar-inner">
                     <a
                         href="#hero"
-                        className="nav-logo"
-                        aria-label="Fawwaz — Back to top"
+                        className="nav-brand"
+                        aria-label="FawwazPortfolio Back to top"
                         onClick={handleNavLink}
                     >
-                        <span>Fawwaz</span>
-                        <span className="nav-logo-dot" aria-hidden="true"></span>
+                        <span className="nav-brand-mark" aria-hidden="true">F</span>
+                        <span className="nav-brand-name">FawwazPortfolio</span>
                     </a>
 
-                    <ul className="nav-links" role="list">
+                    <ul className="topbar-links" role="list">
                         {navItems.map(item => (
-                            <li key={item.href}>
-                                <a href={item.href} onClick={handleNavLink}>
+                            <li key={item.id}>
+                                <a
+                                    href={item.href}
+                                    className={activeSection === item.id ? 'active' : ''}
+                                    onClick={handleNavLink}
+                                >
                                     {item.label}
                                 </a>
                             </li>
                         ))}
                     </ul>
 
-                    <a href="#contact" className="nav-cta" onClick={handleNavLink}>
-                        Get in touch
-                    </a>
+                    <div className="nav-actions">
+                        <a href="#contact" className="nav-cta" onClick={handleNavLink}>
+                            Contact
+                        </a>
+                        <a
+                            href={cvFile}
+                            download="CV_Fawwaz_Aryo_Setiawan.png"
+                            className="nav-cv-btn"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            <span>Download CV</span>
+                        </a>
+                    </div>
 
                     <button
                         className={`hamburger${menuOpen ? ' open' : ''}`}
@@ -119,9 +136,9 @@ export default function Navbar() {
                 id="mobile-menu"
                 aria-label="Mobile navigation"
             >
-                {[...navItems, { href: '#contact', label: 'Contact' }].map(item => (
+                {[...navItems, { id: 'contact', href: '#contact', label: 'Contact' }].map(item => (
                     <a
-                        key={item.href}
+                        key={item.id}
                         href={item.href}
                         className="mobile-nav-link"
                         onClick={handleNavLink}
@@ -129,6 +146,14 @@ export default function Navbar() {
                         {item.label}
                     </a>
                 ))}
+                <a
+                    href={cvFile}
+                    download="CV_Fawwaz_Aryo_Setiawan.png"
+                    className="mobile-nav-link mobile-cv-link"
+                    onClick={() => setMenuOpen(false)}
+                >
+                    Download CV ↓
+                </a>
             </div>
         </>
     )

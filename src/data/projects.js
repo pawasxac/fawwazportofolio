@@ -1,59 +1,416 @@
-export const projects = [
+// ============================================================
+// PORTFOLIO DATA | CLOUD & DEVOPS FOCUSED
+// ============================================================
+
+import dtpFrontendImg from '../img/pt data inti prima.png'
+import ngopiImg       from '../img/ngopi.png'
+import toiletSafeImg  from '../img/IOT PROJECT TOILET SAFE.jpeg'
+import logoDtp        from '../img/DATA INTI PRIMA.png'
+import logoSmkTelkom  from '../img/SMK TELKOM SIDOARJO.jpg'
+
+import certGcpCompute from '../img/badge_skill_cloud.jpeg'
+import certHpAi       from '../img/AI for Beginners.png'
+import certIbmPrompt  from '../img/Completion Certificate _ SkillsBuild (1123 x 700 piksel).png'
+import certIbmData    from '../img/DataLiteracy_Badge20261217-20-zoxnqg.png'
+import certHourAi     from '../img/hour-of-ai-certificate (1).png'
+
+export const workExperiences = [
     {
-        id: 1,
-        num: '01',
-        title: 'Implementasi CI/CD Pipeline Menggunakan Docker dan GitHub Actions untuk Deployment Aplikasi Node.js',
-        shortTitle: 'CI/CD Pipeline Docker & GitHub Actions (Node.js)',
-        description:
-            'Perancangan dan implementasi pipeline Continuous Integration & Continuous Deployment (CI/CD) otomatis untuk aplikasi Node.js. Setiap perubahan pada repository akan otomatis melewati proses linting/testing, automated build container image menggunakan Docker, push image ke container registry (Docker Hub), hingga deployment otomatis ke target server secara seamless.',
-        features: [
-            'Automated workflow via GitHub Actions triggered by branch push / pull request',
-            'Multi-stage Dockerfile optimization untuk image size yang efisien dan secure',
-            'Automated container publishing ke Docker Hub Registry',
-            'Zero-downtime deployment script & server health checking',
-            'Environment secrets management dengan GitHub Secrets'
+        id: 'exp-dtp',
+        role: 'Cloud Engineer Intern',
+        company: 'PT Data Inti Prima',
+        logo: logoDtp,
+        logoAlt: 'Logo PT Data Inti Prima',
+        shortMark: 'DTP',
+        accentColor: '#DC2626',
+        duration: 'Apr - Mei 2026',
+        location: 'Indonesia',
+        type: 'Internship',
+        defaultOpen: true,
+        contributions: [
+            'Deployed and managed the web-based facility damage reporting system on an Ubuntu VPS exposed securely via Cloudflare Tunnel.',
+            'Configured automated SSH deployment pipelines via GitHub Actions, systemd/nohup services, and AWS S3 object storage for uploaded assets.',
+            'Configured server environments, PostgreSQL/MySQL databases, and AI-assisted report summarization workflows.',
         ],
-        technologies: ['GitHub Actions', 'Docker', 'Node.js', 'Docker Hub', 'Linux Server', 'CI/CD', 'YAML'],
-        categories: ['devops', 'cloud'],
-        docUrl: 'https://app.notion.com/p/Implementasi-CI-CD-Pipeline-Menggunakan-Docker-dan-GitHub-Actions-untuk-Deployment-Aplikasi-Node-js-321c130496508021a0a8ded3dcfce07a?source=copy_link',
-        hasDoc: true
+    },
+]
+
+export const educations = [
+    {
+        id: 'edu-telkom',
+        school: 'SMK Telkom Sidoarjo',
+        logo: logoSmkTelkom,
+        logoAlt: 'Logo SMK Telkom Sidoarjo',
+        shortMark: 'TS',
+        accentColor: '#B91C1C',
+        degree: 'Vocational High School, Sistem Informasi Jaringan Aplikasi (SIJA)',
+        duration: '4 Year Program',
+        location: 'Sidoarjo, Indonesia',
+        highlights: [
+            'Focused on Cloud Computing, Linux Server Administration, Networking, Containerization (Docker), and CI/CD Automation.',
+            'Active in building production-oriented backend services, containerized apps, and tech competition prototypes.',
+        ],
+    },
+]
+
+export const webProjects = [
+    {
+        id: 'dtp-assignment-frontend',
+        kind: 'web',
+        num: '01',
+        badge: 'Frontend · Auto Deploy',
+        status: 'Completed',
+        tint: '#EFF6FF',
+        image: dtpFrontendImg,
+        imageAlt: 'Assignment Management PT Data Inti Prima Frontend Screenshot',
+        title: 'PT Data Inti Prima (Frontend)',
+        shortTitle: 'PT Data Inti Prima (Frontend)',
+        tagline: 'Automated web delivery & multi-role Facility Helpdesk portal.',
+        contextNote: 'VM Deployment · GitHub Actions SSH Pipeline · Multi-role Portal',
+        description:
+            'Portal frontend Enterprise Asset & Assignment Management dengan pipeline auto-deployment ke server VM via GitHub Actions SSH.',
+        features: [
+            'Mengonfigurasi pipeline auto-deploy frontend ke direktori VM (`DEPLOY_PATH`) menggunakan GitHub Actions dan repository SSH secrets (`DEPLOY_SSH_HOST`, `DEPLOY_SSH_USER`).',
+            'Menghubungkan portal multi-role (Site Manager, Technician, WO Manager) ke REST API backend melalui `restforgejs` dan reverse proxy server.',
+            'Memastikan sinkronisasi branch `main` ke server produksi berjalan konsisten tanpa pull manual di VM.',
+        ],
+        technologies: ['GitHub Actions', 'SSH Deploy', 'Linux VM', 'JavaScript', 'RestForgeJS'],
+        repoUrl: 'https://github.com/Fardan07/assigment-management',
+        liveUrl: '',
+        hasDoc: false,
     },
     {
-        id: 2,
+        id: 'dtp-assignment-backend',
+        kind: 'web',
         num: '02',
+        badge: 'Cloud & Backend API',
+        status: 'Completed',
+        tint: '#F1F5F9',
+        visualType: 'dtp-backend',
+        title: 'PT Data Inti Prima (Backend)',
+        shortTitle: 'PT Data Inti Prima (Backend)',
+        tagline: 'Node.js API server with PostgreSQL, AWS S3 storage & systemd orchestration.',
+        contextNote: 'Cloud Infrastructure · Express 5 · PostgreSQL · AWS S3 · Systemd',
+        description:
+            'Layanan REST API berbasis Express 5 dengan persistensi PostgreSQL, integrasi object storage AWS S3, serta auto-deploy systemd di Linux VM.',
+        features: [
+            'Menyiapkan pipeline auto-deploy backend via SSH pull + `npm ci --omit=dev` dan restart layanan otomatis menggunakan `systemd` (`DEPLOY_SERVICE_NAME`) / `nohup`.',
+            'Mengintegrasikan penyimpanan objek berbasis cloud menggunakan `@aws-sdk/client-s3` dan `multer` untuk unggahan dokumen serta aset work order.',
+            'Mengelola koneksi dan migrasi database relasional PostgreSQL (`pg`) beserta konfigurasi environment secrets (`dotenv`) dan CORS.',
+        ],
+        technologies: ['Node.js', 'Express 5', 'PostgreSQL', 'AWS S3', 'Systemd', 'GitHub Actions'],
+        repoUrl: 'https://github.com/Radhyy/assigment-management-backend',
+        liveUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'ngopi',
+        kind: 'web',
+        num: '03',
+        badge: 'Docker & Redis',
+        status: 'Completed',
+        tint: '#FEF7EE',
+        image: ngopiImg,
+        imageAlt: 'NGOPI Roastery Skema Website Screenshot',
+        title: 'NGOPI: Roastery Skema',
+        shortTitle: 'NGOPI: Roastery Skema',
+        tagline: 'Containerized Laravel & React platform backed by Docker and Redis caching.',
+        contextNote: 'Dockerized Full-Stack · Redis Cache · Laravel 12 + React 19',
+        description:
+            'Platform direktori spot ngopi se-Sidoarjo & Surabaya yang berjalan dalam container Docker dengan Redis cache layer di atas Laravel 12 dan React.',
+        features: [
+            'Mengontainerisasi stack aplikasi Laravel 12 (PHP 8.2) dan React 19 (Inertia.js) menggunakan Docker agar environment lokal dan produksi konsisten.',
+            'Mengonfigurasi Redis sebagai cache & session store untuk menjaga performa query filter kedai, area kecamatan, dan budget tetap responsif.',
+            'Mengelola build pipeline aset frontend (Vite + Tailwind CSS v4) dan autentikasi API berbasis Laravel Sanctum.',
+        ],
+        technologies: ['Docker', 'Redis', 'Laravel 12', 'React 19', 'Inertia.js', 'Tailwind CSS'],
+        repoUrl: 'https://github.com/razenturine/uklkelas11',
+        liveUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'siband',
+        kind: 'web',
+        num: '04',
+        badge: 'IoT & Cloud API',
+        status: 'Case Study',
+        tint: '#ECFDF5',
+        visualType: 'siband',
+        title: 'SiBand',
+        shortTitle: 'SiBand: Smartband Monitor',
+        tagline: 'Real-time smartband telemetry pipeline synced to cloud Laravel API.',
+        contextNote: 'BLE GATT (Infinix XWatch H4) · Flutter Client · Vercel & Neon PostgreSQL',
+        description:
+            'Sistem monitoring detak jantung anak real-time dari smartwatch Infinix XWatch H4 (BLE GATT) yang di-deploy dengan arsitektur serverless Vercel dan Neon (PostgreSQL).',
+        features: [
+            'Merancang arsitektur cloud dengan layanan serverless Vercel sebagai hosting dan Neon (PostgreSQL) sebagai database utama agar layanan hemat biaya, stabil, dan scalable.',
+            'Mengintegrasikan sinkronisasi telemetri detak jantung (BPM) dari klien Flutter BLE GATT (`0x180D`) ke backend API Laravel (`siband-backend`).',
+            'Menyiapkan konfigurasi deployment cloud (`render.yaml`) serta skrip utilitas konektivitas perangkat (`keep_reverse_alive.sh`).',
+        ],
+        technologies: ['Vercel', 'Neon PostgreSQL', 'Laravel API', 'Flutter', 'BLE GATT'],
+        repoUrl: 'https://github.com/nathavielathalitaaa/SIBAND',
+        liveUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'sipmbg',
+        kind: 'web',
+        num: '05',
+        badge: 'Cloud Deployment',
+        status: 'Completed',
+        tint: '#F0F9FF',
+        visualType: 'sipmbg',
+        title: 'SIPMBG',
+        shortTitle: 'SIPMBG: Monitoring MBG',
+        tagline: 'Split cloud deployment across Vercel frontend & Railway Express server.',
+        contextNote: 'Multi-Cloud Deploy · Vercel + Railway · Express 5 + SQLite',
+        description:
+            'Dashboard pemantauan distribusi Makan Bergizi Gratis dengan arsitektur split deployment di Vercel (React) dan Railway (Express 5 + SQLite).',
+        features: [
+            'Mengonfigurasi multi-platform cloud deployment menggunakan `vercel.json` untuk frontend React + TypeScript dan `railway.json` untuk backend Node.js.',
+            'Menyiapkan server Express 5 (`server/index.js`) dengan persistensi SQLite (`better-sqlite3`), upload handler (`multer`), serta security headers.',
+            'Memastikan integrasi CORS dan routing produksi antara edge frontend dan API container berjalan stabil.',
+        ],
+        technologies: ['Vercel', 'Railway', 'Express 5', 'SQLite', 'React', 'TypeScript'],
+        repoUrl: 'https://github.com/AbdanRasya/SIPMBGFINAL',
+        liveUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'nexus',
+        kind: 'web',
+        num: '06',
+        badge: 'In Development · Tech League 2026',
+        status: 'In Development',
+        tint: '#FAF5FF',
+        visualType: 'nexus',
+        title: 'NEXUS: Decision Intelligence',
+        shortTitle: 'NEXUS: Decision Intelligence',
+        tagline: 'From Business Data to Intelligent Decisions.',
+        contextNote: 'Multi-Agent AI Architecture · FastAPI + LangGraph + PostgreSQL',
+        description:
+            'Platform Multi-Agent AI berbasis FastAPI, LangGraph, dan PostgreSQL dengan pipeline analitik prediktif serta Human Approval Gate.',
+        modules: [
+            'Executive Dashboard',
+            'Business Data Center',
+            'Agent Control Center',
+            'Predictive Intelligence',
+            'Strategic Simulation Lab',
+            'Risk Assessment Center',
+            'Decision Approval Center',
+            'Execution & Audit Center',
+        ],
+        features: [
+            'Merancang arsitektur layanan terpisah antara frontend Next.js + TypeScript dan backend FastAPI (Python) dengan orkestrasi agen LangGraph.',
+            'Mendesain skema PostgreSQL yang mendukung audit trail penuh pada Execution & Audit Center serta Human Approval Gate sebelum eksekusi.',
+            'Mengintegrasikan pipeline data ML (Pandas, NumPy, Scikit-learn) dan LLM API ke dalam workflow 8 modul inti platform.',
+        ],
+        technologies: ['FastAPI', 'PostgreSQL', 'LangGraph', 'Next.js', 'TypeScript', 'Scikit-learn'],
+        repoUrl: '',
+        liveUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'toilet-safe',
+        kind: 'web',
+        num: '07',
+        badge: 'IoT & Telemetry',
+        status: 'Completed',
+        tint: '#F0FDF4',
+        image: toiletSafeImg,
+        imageAlt: 'Dashboard IoT Smart Toilet Safe menggunakan sensor DHT11, KY-038, dan MQ-2',
+        title: 'Toilet Safe: Smart Toilet IoT',
+        shortTitle: 'Toilet Safe (IoT)',
+        tagline: 'Real-time IoT toilet safety monitoring powered by DHT11, KY-038, and MQ-2 sensors.',
+        contextNote: 'ESP32 Firmware & Virtual Simulator · 3-Sensor Telemetry · Live Web Monitor',
+        description:
+            'Sistem monitoring keamanan toilet berbasis IoT ESP32 dengan 3 sensor (DHT11, KY-038, dan MQ-2) serta dasbor telemetry real-time dan visualisasi 3D ruangan.',
+        features: [
+            'Mengintegrasikan akuisisi data 3 sensor utama pada ESP32: DHT11 (suhu & kelembapan), KY-038 (tingkat kebisingan), dan MQ-2 (deteksi asap rokok/gas).',
+            'Membangun pipeline telemetry real-time beserta simulator ESP32 virtual (`esp32_thonny.py`) dengan kontrol kalibrasi, LED indikator, dan buzzer alert.',
+            'Menyajikan grafik metrik sensor langsung, log aktivitas anomali, serta visualisasi ruangan 3D interaktif di antarmuka web.',
+        ],
+        technologies: ['ESP32', 'DHT11', 'KY-038', 'MQ-2', 'IoT Telemetry', 'MicroPython'],
+        repoUrl: '',
+        liveUrl: '',
+        hasDoc: false,
+    },
+]
+
+export const notionDocs = [
+    {
+        id: 'notion-cicd',
+        kind: 'notion',
+        num: '01',
+        badge: 'CI/CD Pipeline',
+        title: 'CI/CD Pipeline Docker & GitHub Actions (Node.js)',
+        shortTitle: 'CI/CD Pipeline Docker & GitHub Actions (Node.js)',
+        description:
+            'Otomasi build Docker multi-stage, push ke Docker Hub, hingga zero-downtime deployment ke Linux server melalui GitHub Actions.',
+        features: [
+            'Automated workflow via GitHub Actions triggered by branch push / pull request.',
+            'Multi-stage Dockerfile optimization untuk image size yang efisien dan aman.',
+            'Automated container publishing ke Docker Hub Registry dan server health checking.',
+            'Environment secrets management menggunakan GitHub Secrets.',
+        ],
+        technologies: ['GitHub Actions', 'Docker', 'Node.js', 'Docker Hub', 'Linux Server', 'YAML'],
+        docUrl: 'https://app.notion.com/p/Implementasi-CI-CD-Pipeline-Menggunakan-Docker-dan-GitHub-Actions-untuk-Deployment-Aplikasi-Node-js-321c130496508021a0a8ded3dcfce07a?source=copy_link',
+        hasDoc: true,
+    },
+    {
+        id: 'notion-convert-container',
+        kind: 'notion',
+        num: '02',
+        badge: 'Containerization',
         title: 'Dokumentasi Aplikasi Convert Container',
         shortTitle: 'Aplikasi Convert Container',
         description:
-            'Dokumentasi teknis menyeluruh mengenai perancangan, arsitektur sistem, dan penerapan kontainerisasi aplikasi konversi file/data berbasis Docker. Mencakup standarisasi containerized environment, manajemen dependensi, volume mounting, optimasi resource footprint, serta pengujian isolasi container.',
+            'Standarisasi environment aplikasi konversi data di dalam Docker Container, volume mounting, resource limits, dan network bridge.',
         features: [
-            'Isolasi environment dan library konversi file di dalam Docker Container',
-            'Persistent storage handling menggunakan Docker Volumes',
-            'Optimasi dependencies dan base image Alpine/Debian slim',
-            'Dokumentasi konfigurasi port forwarding, resource limit, dan network bridge',
-            'Troubleshooting guide dan standard operating procedure (SOP)'
+            'Isolasi environment dan library konversi file di dalam Docker Container.',
+            'Persistent storage handling menggunakan Docker Volumes dan Docker Compose.',
+            'Optimasi dependencies dengan base image Alpine/Debian slim serta SOP troubleshooting.',
         ],
-        technologies: ['Docker', 'Containerization', 'Shell / Bash', 'Linux', 'Microservices', 'Docker Compose'],
-        categories: ['cloud', 'infrastructure'],
+        technologies: ['Docker', 'Docker Compose', 'Bash', 'Linux', 'Microservices'],
         docUrl: 'https://app.notion.com/p/Dokumentasi-Aplikasi-Convert-Container-308c1304965080b894c5de7c10711988?source=copy_link',
-        hasDoc: true
+        hasDoc: true,
     },
     {
-        id: 3,
+        id: 'notion-git-practice',
+        kind: 'notion',
         num: '03',
+        badge: 'Version Control',
         title: 'Dokumentasi Pengerjaan Latihan Git',
         shortTitle: 'Dokumentasi Pengerjaan Latihan Git',
         description:
-            'Panduan dan catatan dokumentasi komprehensif mengenai penerapan Version Control System (VCS) Git dalam alur kerja pengembangan software tim & individual. Membahas branching strategy (Git Flow), resolving merge conflicts, commit convention, rebase vs merge, cherry-pick, dan integrasi remote repository.',
+            'Panduan penerapan Git Flow, resolusi merge conflict, Conventional Commits, serta kolaborasi Pull Request tim.',
         features: [
-            'Penerapan Branching Strategy (Feature, Bugfix, Release, Hotfix)',
-            'Penanganan skenario Conflict Resolution secara aman',
-            'Struktur commit message standar (Conventional Commits)',
-            'Kolaborasi Git: Pull Request, Code Review, dan Tagging versioning',
-            'Best practice keamanan repository & .gitignore configuration'
+            'Penerapan Branching Strategy (Feature, Bugfix, Release, Hotfix) & Conflict Resolution.',
+            'Struktur commit message standar (Conventional Commits) dan Pull Request workflow.',
+            'Best practice keamanan repository & konfigurasi .gitignore.',
         ],
-        technologies: ['Git', 'GitHub', 'CLI / Terminal', 'Version Control', 'Workflow Automation'],
-        categories: ['tools', 'devops'],
+        technologies: ['Git', 'GitHub', 'CLI', 'Version Control'],
         docUrl: 'https://app.notion.com/p/Dokumentasi-Pengerjaan-Latihan-Git-308c13049650808798dfe2f63730a69a?source=copy_link',
-        hasDoc: true
-    }
-];
+        hasDoc: true,
+    },
+]
+
+export const certificates = [
+    {
+        id: 'cert-gcp-compute',
+        kind: 'certificate',
+        num: '01',
+        badge: 'Google Cloud Skill Badge',
+        image: certGcpCompute,
+        imageAlt: 'Google Cloud Skill Badge: The Basics of Google Cloud Compute',
+        issuer: 'Google Cloud',
+        year: '2026',
+        credentialId: 'Infrastructure Modernization · Introductory',
+        title: 'The Basics of Google Cloud Compute',
+        shortTitle: 'The Basics of Google Cloud Compute',
+        description:
+            'Google Cloud Skill Badge (Infrastructure Modernization) yang memvalidasi pemahaman dasar layanan komputasi cloud, virtual machine, dan infrastruktur di Google Cloud Platform.',
+        features: [
+            'Penerbit: Google Cloud Skills Boost',
+            'Track: Infrastructure Modernization (Skill Badge · Introductory)',
+            'Fokus: Compute Engine, Virtual Machine, dan dasar-dasar infrastruktur cloud',
+        ],
+        technologies: ['Google Cloud', 'Compute Engine', 'Infrastructure', 'Cloud VM'],
+        credentialUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'cert-ibm-data-literacy',
+        kind: 'certificate',
+        num: '02',
+        badge: 'IBM SkillsBuild',
+        image: certIbmData,
+        imageAlt: 'IBM SkillsBuild Data Literacy Certificate',
+        issuer: 'IBM SkillsBuild',
+        year: '17 Dec 2026',
+        credentialId: 'credly.com/go/7ozRmrSk',
+        title: 'Data Literacy',
+        shortTitle: 'Data Literacy',
+        description:
+            'Sertifikat dan digital badge IBM SkillsBuild atas kompetensi analisis, interpretasi, dan pemanfaatan data dalam pengambilan keputusan.',
+        features: [
+            'Penerima: Fawwaz Aryo Setiawan',
+            'Diterbitkan oleh IBM SkillsBuild pada 17 Desember 2026',
+            'Terverifikasi secara digital melalui platform Credly',
+        ],
+        technologies: ['Data Literacy', 'Data Analysis', 'IBM SkillsBuild'],
+        credentialUrl: 'https://www.credly.com/go/7ozRmrSk',
+        hasDoc: false,
+    },
+    {
+        id: 'cert-ibm-prompting',
+        kind: 'certificate',
+        num: '03',
+        badge: 'IBM SkillsBuild',
+        image: certIbmPrompt,
+        imageAlt: 'IBM SkillsBuild Learn the Art of Prompting Certificate',
+        issuer: 'IBM SkillsBuild',
+        year: '16 Dec 2026',
+        credentialId: 'ALM-COURSE_4067594',
+        title: 'Learn the Art of Prompting',
+        shortTitle: 'Learn the Art of Prompting',
+        description:
+            'Completion certificate IBM SkillsBuild untuk perancangan prompt efektif guna mengoptimalkan alur kerja berbasis LLM.',
+        features: [
+            'Penerima: Fawwaz Aryo Setiawan',
+            'Durasi pembelajaran: 1 jam 23 menit (16 Desember 2026)',
+            'Course ID: ALM-COURSE_4067594',
+        ],
+        technologies: ['Prompt Engineering', 'Generative AI', 'IBM SkillsBuild'],
+        credentialUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'cert-hp-ai-beginners',
+        kind: 'certificate',
+        num: '04',
+        badge: 'HP LIFE',
+        image: certHpAi,
+        imageAlt: 'HP LIFE Foundation AI for Beginners Certificate',
+        issuer: 'HP LIFE | HP Foundation',
+        year: '14 Dec 2026',
+        credentialId: '0901aa84-9451-4aa7-a2c6-589f6016359e',
+        title: 'AI for Beginners',
+        shortTitle: 'AI for Beginners',
+        description:
+            'Certificate of Completion HP Foundation mengenai konsep dasar AI, peran infrastruktur data, dan penerapannya di lingkungan bisnis.',
+        features: [
+            'Penerima: Fawwaz Aryo Setiawan',
+            'Diterbitkan pada 14 Desember 2026 oleh HP Foundation',
+            'Serial: 0901aa84-9451-4aa7-a2c6-589f6016359e',
+        ],
+        technologies: ['Artificial Intelligence', 'Data & AI', 'HP LIFE'],
+        credentialUrl: '',
+        hasDoc: false,
+    },
+    {
+        id: 'cert-codeyogi-hour-of-ai',
+        kind: 'certificate',
+        num: '05',
+        badge: 'CodeYogi',
+        image: certHourAi,
+        imageAlt: 'CodeYogi Hour of AI Certificate',
+        issuer: 'CodeYogi · CODE.AI',
+        year: '2026',
+        credentialId: 'AI Ninja Activity',
+        title: 'Hour of AI: AI Ninja Activity',
+        shortTitle: 'Hour of AI',
+        description:
+            'Sertifikat penyelesaian aktivitas AI Ninja (Hour of AI) dari CodeYogi & CODE.AI mengenai pemahaman fundamental Artificial Intelligence.',
+        features: [
+            'Penerima: Fawwaz Aryo Setiawan',
+            'Penyelenggara: CodeYogi & CODE.AI',
+            'Aktivitas: AI Ninja Activity',
+        ],
+        technologies: ['Artificial Intelligence', 'CodeYogi', 'CODE.AI'],
+        credentialUrl: '',
+        hasDoc: false,
+    },
+]
+
+export const projects = notionDocs

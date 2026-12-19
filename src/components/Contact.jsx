@@ -17,10 +17,10 @@ const contactLinks = [
         external: true,
     },
     {
-        href: 'https://linkedin.com/in/pawas',
+        href: 'https://www.linkedin.com/in/fawwaz-aryo-setiawan-a77813401/',
         id: 'contact-linkedin',
         label: 'LinkedIn',
-        value: 'linkedin.com/in/pawas',
+        value: 'linkedin.com/in/fawwaz-aryo-setiawan-a77813401',
         external: true,
     },
 ]
@@ -32,39 +32,36 @@ export default function Contact() {
     return (
         <section
             id="contact"
-            className="section-pad section-pad-soft"
+            className="section-pad"
             aria-labelledby="contact-heading"
             ref={sectionRef}
         >
             <div className="container">
-                <div className="contact-layout">
-                    <div>
-                        <span className="section-kicker reveal" style={{ display: 'block', marginBottom: '16px' }}>
-                            05 — Contact
-                        </span>
-                        <h2 className="contact-heading reveal reveal-d1" id="contact-heading">
-                            Let&rsquo;s build something <em>solid.</em>
+                <div className="contact-box reveal">
+                    <div className="contact-left">
+                        <h2 className="contact-heading" id="contact-heading">
+                            Let&rsquo;s work together.
                         </h2>
-                        <p className="contact-sub reveal reveal-d2">
+                        <p className="contact-sub">
                             Terbuka untuk diskusi teknis seputar Cloud &amp; DevOps, kolaborasi project,
-                            maupun peluang magang dan pekerjaan.
+                            maupun peluang magang.
                         </p>
                     </div>
 
-                    <div className="contact-list reveal reveal-d2">
+                    <div className="contact-links-grid">
                         {contactLinks.map(link => (
                             <a
                                 key={link.id}
                                 href={link.href}
                                 id={link.id}
-                                className="contact-row"
+                                className="contact-card-item"
                                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                             >
                                 <div>
-                                    <div className="contact-row-label">{link.label}</div>
-                                    <div className="contact-row-val">{link.value}</div>
+                                    <div className="contact-item-label">{link.label}</div>
+                                    <div className="contact-item-val">{link.value}</div>
                                 </div>
-                                <span className="contact-row-arrow" aria-hidden="true">↗</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         ))}
                     </div>
